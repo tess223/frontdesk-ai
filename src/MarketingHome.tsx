@@ -1,25 +1,117 @@
-import { useState } from 'react'
+import { ArrowRight, Bot, Check, CheckCircle2, Clock, Globe, MessageCircle, ShieldAlert, Sparkles, SprayCan, Star, TrendingUp, WandSparkles } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { AlertCircle, Bot, Check, CheckCircle2, ChevronRight, Info, KeyRound, Menu, MessageCircle, Play, ShieldAlert, Sparkles, SprayCan, TrendingUp, X, Zap } from 'lucide-react'
 
 export default function MarketingHome(){
- const n=useNavigate(); const [menu,setMenu]=useState(false)
- return <div className="marketing">
-  <header className="marketing-nav">
-   <button className="marketing-brand" onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}><span><Sparkles/></span><b>FrontDesk AI</b></button>
-   <nav className={menu?'open':''}><a href="#product" onClick={()=>setMenu(false)}>Product</a><a href="#workflow" onClick={()=>setMenu(false)}>How it works</a><a href="#control" onClick={()=>setMenu(false)}>Why FrontDesk</a><a href="#demo" onClick={()=>setMenu(false)}>Demo</a></nav>
-   <div className="marketing-actions"><button className="login-link" onClick={()=>n('/dashboard')}>Log in</button><button className="btn primary" onClick={()=>n('/dashboard')}>Open live demo</button><button className="icon-btn marketing-menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>
+ const navigate=useNavigate();
+
+ return <div style={{background:'#ffffff',color:'#0f172a',fontFamily:'Inter, system-ui, sans-serif',minHeight:'100vh',display:'flex',flexDirection:'column'}}>
+  {/* NAVBAR */}
+  <header style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'20px 48px',borderBottom:'1px solid #f1f5f9',position:'sticky',top:0,background:'#ffffff',zIndex:100}}>
+   <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
+    <div style={{width:'36px',height:'36px',background:'#ef4444',color:'#fff',borderRadius:'10px',display:'flex',alignItems:'center',justifyContent:'center'}}><Sparkles size={20}/></div>
+    <div><b style={{fontSize:'16px',display:'block',letterSpacing:'-0.3px'}}>FrontDesk AI</b><small style={{fontSize:'11px',color:'#64748b'}}>Autonomous Property Ops</small></div>
+   </div>
+   <div style={{display:'flex',alignItems:'center',gap:'16px'}}>
+    <button onClick={()=>navigate('/dashboard')} style={{background:'transparent',border:'none',fontSize:'14px',fontWeight:500,color:'#475569',cursor:'pointer'}}>Features</button>
+    <button onClick={()=>navigate('/dashboard')} style={{background:'transparent',border:'none',fontSize:'14px',fontWeight:500,color:'#475569',cursor:'pointer'}}>Pricing</button>
+    <button onClick={()=>navigate('/dashboard')} style={{padding:'10px 18px',background:'#f1f5f9',border:'none',borderRadius:'8px',fontSize:'14px',fontWeight:600,color:'#0f172a',cursor:'pointer'}}>Sign in</button>
+    <button onClick={()=>navigate('/dashboard')} style={{padding:'10px 18px',background:'#ef4444',border:'none',borderRadius:'8px',fontSize:'14px',fontWeight:600,color:'#fff',cursor:'pointer',display:'flex',alignItems:'center',gap:'6px'}}>Open Live Demo <ArrowRight size={15}/></button>
+   </div>
   </header>
-  <main>
-   <section className="hero"><div className="hero-copy"><div className="hero-kicker"><Sparkles/> AI operations for independent hosts</div><h1>Five properties.<br/><em>One calm morning.</em></h1><p>FrontDesk AI handles the routine work behind every great stay—from guest questions to cleaning handoffs—while keeping you in control of every important decision.</p><div className="hero-actions"><button className="btn primary hero-btn" onClick={()=>n('/dashboard')}><Play/> Explore the live demo</button><a href="#workflow">See how it works</a></div><div className="trust-line"><span><Check/> No integrations required</span><span><Check/> Realistic simulated data</span><span><Check/> Host-controlled decisions</span></div></div>
-    <div className="hero-product"><div className="hero-glow"/><div className="product-window"><div className="window-bar"><span/><span/><span/><b>Today · Host operations</b></div><div className="window-body"><div className="mini-sidebar"><Sparkles/><i/><i/><i/><i/></div><div className="mini-dashboard"><p>GOOD MORNING, ALEX</p><h3>Your portfolio is ready for today.</h3><div className="mini-stats"><span><small>Properties</small><b>5</b></span><span><small>Active stays</small><b>7</b></span><span><small>Needs review</small><b className="coral-text">3</b></span></div><div className="mini-attention"><strong><AlertCircle/> Needs your attention</strong><div><i/><p><b>Cleaning is overdue</b><small>Coastal Loft · arrival in 54 min</small></p><em>Urgent</em></div><div><i className="violet"/><p><b>Guest reply is ready</b><small>Answer grounded in property guide</small></p><em className="blue-label">Review</em></div></div></div></div></div><div className="floating-card message-float"><span><Bot/></span><p><small>AI REPLY READY</small><b>Wi-Fi answer verified</b></p><CheckCircle2/></div><div className="floating-card clean-float"><span><SprayCan/></span><p><small>TURNOVER CREATED</small><b>Cleaner assigned in 1 click</b></p></div></div>
-   </section>
-   <section className="problem-strip"><p>Built for the host who has outgrown</p><div><span>Scattered guest texts</span><i/><span>Cleaning group chats</span><i/><span>Pricing guesswork</span><i/><span>Morning spreadsheets</span></div></section>
-   <section className="marketing-section" id="product"><div className="section-eyebrow">ONE OPERATING SYSTEM</div><h2>Everything a guest needs.<br/>Everything your team needs to do.</h2><p className="section-lead">FrontDesk AI connects the information you already know with the moments your operation needs it most.</p><div className="feature-grid"><article className="feature-large"><div className="feature-copy"><span className="feature-icon rose-bg"><MessageCircle/></span><h3>Answer routine questions in seconds</h3><p>Guest asks for Wi-Fi, parking, or check-in instructions. FrontDesk AI finds the verified property detail and prepares the reply for your review.</p><ul><li><Check/> Property-aware answers</li><li><Check/> Editable before sending</li><li><Check/> Unusual requests escalate to you</li></ul></div><div className="message-demo"><div className="guest-msg">Hi! What’s the Wi-Fi password?</div><div className="ai-reply"><span><Sparkles/> Suggested from property guide</span><p>Hi Sophia! The network is <b>OceanRetreat_Guest</b> and the password is <b>MalibuSunset24!</b></p><button onClick={()=>n('/messages')}>Review in demo</button></div></div></article><article><span className="feature-icon blue-bg"><SprayCan/></span><h3>Turn checkout into action</h3><p>Create the turnover, pull the right instructions, assign a cleaner, and track progress from one place.</p><button className="feature-link" onClick={()=>n('/cleaning')}>Try cleaning automation</button></article><article><span className="feature-icon violet-bg"><TrendingUp/></span><h3>Price with guardrails</h3><p>Preview explainable rate suggestions that never go below your minimum and never publish without approval.</p><button className="feature-link" onClick={()=>n('/pricing')}>View pricing demo</button></article></div></section>
-   <section className="workflow-section" id="workflow"><div className="workflow-head"><div><span className="section-eyebrow">A BETTER DAILY RHYTHM</span><h2>Routine work moves.<br/>Exceptions find you.</h2></div><p>Automation should reduce noise, not remove control. FrontDesk AI handles the repeatable steps and creates a clear decision point when human judgment matters.</p></div><div className="workflow-track"><article><span>01</span><div><MessageCircle/></div><h3>A guest asks</h3><p>FrontDesk reads the question and checks the correct property guide.</p></article><article><span>02</span><div><Bot/></div><h3>Routine gets drafted</h3><p>Verified answers are suggested. Operations tasks are prepared automatically.</p></article><article><span>03</span><div><ShieldAlert/></div><h3>Exceptions surface</h3><p>Refunds, complaints, and delays are clearly marked for host attention.</p></article><article><span>04</span><div><CheckCircle2/></div><h3>You stay in control</h3><p>Review, edit, approve, or take over—nothing important happens blindly.</p></article></div></section>
-   <section className="control-section" id="control"><div className="control-card"><div><span className="section-eyebrow">BUILT AROUND TRUST</span><h2>Automation with a<br/>human decision layer.</h2><p>This MVP deliberately separates what software can safely streamline from what deserves your judgment.</p><div className="control-points"><p><span><Zap/></span><b>Automate</b><small>Wi-Fi answers, property instructions, turnover creation</small></p><p><span><KeyRound/></span><b>Approve</b><small>Guest replies, pricing recommendations, status changes</small></p><p><span><ShieldAlert/></span><b>Escalate</b><small>Refunds, complaints, emergencies, unknown requests</small></p></div></div><div className="decision-ui"><div className="decision-head"><ShieldAlert/><p><b>Host decision required</b><span>Guest requested a refund</span></p><em>High priority</em></div><p>“Construction next door woke us up very early. Could we receive a partial refund?”</p><div><button onClick={()=>n('/messages')}>Open conversation</button><button onClick={()=>n('/dashboard')}>View attention queue</button></div><small><Info/> FrontDesk AI will never issue a refund automatically.</small></div></div></section>
-   <section className="demo-cta" id="demo"><span><Sparkles/></span><p>FRONTDESK AI · INTERACTIVE MVP</p><h2>See a calmer way to host.</h2><p className="cta-copy">Walk through five realistic properties, guest conversations, cleaning tasks, and pricing decisions—all in a fully interactive local demo.</p><button className="btn primary hero-btn" onClick={()=>n('/dashboard')}><Play/> Open the live product demo</button><small>Simulated data · No account required · Changes stay in your browser</small></section>
-  </main>
-  <footer className="marketing-footer"><div className="marketing-brand"><span><Sparkles/></span><b>FrontDesk AI</b></div><p>Automate routine tasks. Keep hosts in control.</p><button onClick={()=>n('/dashboard')}>Enter demo <ChevronRight/></button></footer>
+
+  {/* HERO SECTION */}
+  <section style={{maxWidth:'1200px',margin:'0 auto',padding:'80px 24px 60px',textAlign:'center'}}>
+   <div style={{display:'inline-flex',alignItems:'center',gap:'8px',padding:'6px 14px',background:'#fef2f2',color:'#dc2626',borderRadius:'20px',fontSize:'13px',fontWeight:600,marginBottom:'24px',border:'1px solid #fee2e2'}}>
+    <Sparkles size={14}/> Autonomous AI Operations for Short-Term Rentals
+   </div>
+   <h1 style={{fontSize:'56px',lineHeight:1.15,fontWeight:800,letterSpacing:'-1.5px',marginBottom:'24px',color:'#0f172a'}}>
+    Smarter hosting.<br/><span style={{color:'#ef4444'}}>Zero busywork.</span>
+   </h1>
+   <p style={{fontSize:'18px',color:'#475569',lineHeight:1.6,maxWidth:'680px',margin:'0 auto 40px'}}>
+    FrontDesk AI handles routine guest inquiries and automated turnover dispatches on autopilot—while keeping you firmly in control of every important operational decision.
+   </p>
+   <div style={{display:'flex',justifyContent:'center',gap:'16px',marginBottom:'48px'}}>
+    <button onClick={()=>navigate('/dashboard')} style={{padding:'16px 28px',background:'#ef4444',color:'#fff',border:'none',borderRadius:'12px',fontSize:'16px',fontWeight:600,cursor:'pointer',display:'flex',alignItems:'center',gap:'8px',boxShadow:'0 10px 20px -5px rgba(239,68,68,0.4)'}}>
+     <WandSparkles size={18}/> Explore the live demo
+    </button>
+    <button onClick={()=>document.getElementById('features')?.scrollIntoView({behavior:'smooth'})} style={{padding:'16px 28px',background:'#ffffff',color:'#0f172a',border:'1px solid #cbd5e1',borderRadius:'12px',fontSize:'16px',fontWeight:600,cursor:'pointer'}}>
+     See how it works
+    </button>
+   </div>
+   <div style={{display:'flex',justifyContent:'center',gap:'32px',fontSize:'14px',color:'#64748b',fontWeight:500}}>
+    <span><Check size={16} style={{display:'inline',color:'#16a34a',marginRight:'6px'}}/> No integrations required</span>
+    <span><Check size={16} style={{display:'inline',color:'#16a34a',marginRight:'6px'}}/> Realistic simulated data</span>
+    <span><Check size={16} style={{display:'inline',color:'#16a34a',marginRight:'6px'}}/> Host-controlled guardrails</span>
+   </div>
+  </section>
+
+  {/* APP PREVIEW CARD */}
+  <section style={{maxWidth:'1000px',margin:'0 auto 80px',padding:'0 24px'}}>
+   <div style={{background:'#ffffff',border:'1px solid #e2e8f0',borderRadius:'20px',boxShadow:'0 25px 50px -12px rgba(0,0,0,0.12)',overflow:'hidden'}}>
+    <div style={{background:'#f8fafc',padding:'14px 20px',borderBottom:'1px solid #e2e8f0',display:'flex',alignItems:'center',gap:'8px'}}>
+     <span style={{width:'12px',height:'12px',background:'#ef4444',borderRadius:'50%',display:'inline-block'}}/>
+     <span style={{width:'12px',height:'12px',background:'#f59e0b',borderRadius:'50%',display:'inline-block'}}/>
+     <span style={{width:'12px',height:'12px',background:'#10b981',borderRadius:'50%',display:'inline-block'}}/>
+     <small style={{marginLeft:'auto',color:'#64748b',fontSize:'12px',fontWeight:600}}>frontdesk-ai.app/dashboard</small>
+    </div>
+    <div style={{padding:'32px',background:'#f8f9fc',display:'grid',gridTemplateColumns:'repeat(3, 1fr)',gap:'20px',textAlign:'left'}}>
+     <div style={{background:'#fff',padding:'20px',borderRadius:'12px',border:'1px solid #e2e8f0'}}>
+      <small style={{color:'#64748b',fontSize:'12px',fontWeight:600}}>ACTIVE PROPERTIES</small>
+      <h3 style={{fontSize:'28px',fontWeight:800,marginTop:'4px',color:'#0f172a'}}>5</h3>
+      <p style={{fontSize:'12px',color:'#16a34a',marginTop:'4px'}}>All automated & synced</p>
+     </div>
+     <div style={{background:'#fff',padding:'20px',borderRadius:'12px',border:'1px solid #e2e8f0'}}>
+      <small style={{color:'#64748b',fontSize:'12px',fontWeight:600}}>GUEST INBOX STATUS</small>
+      <h3 style={{fontSize:'28px',fontWeight:800,marginTop:'4px',color:'#7c3aed'}}>Autonomous</h3>
+      <p style={{fontSize:'12px',color:'#64748b',marginTop:'4px'}}>Routine Q&A handled instantly</p>
+     </div>
+     <div style={{background:'#fff',padding:'20px',borderRadius:'12px',border:'1px solid #e2e8f0'}}>
+      <small style={{color:'#64748b',fontSize:'12px',fontWeight:600}}>TURNOVER QUEUE</small>
+      <h3 style={{fontSize:'28px',fontWeight:800,marginTop:'4px',color:'#e11d48'}}>1 Overdue</h3>
+      <p style={{fontSize:'12px',color:'#e11d48',marginTop:'4px'}}>Auto-pings & escalation active</p>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  {/* FEATURES GRID SECTION */}
+  <section id="features" style={{maxWidth:'1200px',margin:'0 auto 100px',padding:'0 24px'}}>
+   <div style={{textAlign:'center',marginBottom:'60px'}}>
+    <span style={{color:'#ef4444',fontSize:'13px',fontWeight:700,textTransform:'uppercase',letterSpacing:'1px',marginBottom:'8px',display:'block'}}>CORE CAPABILITIES</span>
+    <h2 style={{fontSize:'36px',fontWeight:800,color:'#0f172a',letterSpacing:'-0.5px'}}>Built for hosts who value their time</h2>
+    <p style={{color:'#64748b',fontSize:'16px',marginTop:'12px',maxWidth:'600px',margin:'12px auto 0'}}>Everything you need to automate guest communication and turnover operations without ever losing control.</p>
+   </div>
+
+   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(350px, 1fr))',gap:'32px'}}>
+    <div style={{background:'#ffffff',border:'1px solid #e2e8f0',padding:'36px',borderRadius:'16px',boxShadow:'0 4px 6px -1px rgba(0,0,0,0.02)'}}>
+     <div style={{width:'48px',height:'48px',background:'#eff6ff',color:'#1d4ed8',borderRadius:'12px',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:'24px'}}><MessageCircle size={24}/></div>
+     <h3 style={{fontSize:'20px',fontWeight:700,color:'#0f172a',marginBottom:'12px'}}>AI Guest Concierge</h3>
+     <p style={{color:'#64748b',fontSize:'15px',lineHeight:1.6}}>Reads verified property manuals and custom FAQs to answer guest questions instantly. Operates in fully autonomous mode or quiet suggestion review.</p>
+    </div>
+
+    <div style={{background:'#ffffff',border:'1px solid #e2e8f0',padding:'36px',borderRadius:'16px',boxShadow:'0 4px 6px -1px rgba(0,0,0,0.02)'}}>
+     <div style={{width:'48px',height:'48px',background:'#f3e8ff',color:'#6b21a8',borderRadius:'12px',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:'24px'}}><SprayCan size={24}/></div>
+     <h3 style={{fontSize:'20px',fontWeight:700,color:'#0f172a',marginBottom:'12px'}}>Autonomous Cleaner Dispatch</h3>
+     <p style={{color:'#64748b',fontSize:'15px',lineHeight:1.6}}>Detects checkouts and early departures, texts cleaners with exact deadlines and door codes, and auto-pings delayed turnovers.</p>
+    </div>
+
+    <div style={{background:'#ffffff',border:'1px solid #e2e8f0',padding:'36px',borderRadius:'16px',boxShadow:'0 4px 6px -1px rgba(0,0,0,0.02)'}}>
+     <div style={{width:'48px',height:'48px',background:'#fff1f2',color:'#be123c',borderRadius:'12px',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:'24px'}}><ShieldAlert size={24}/></div>
+     <h3 style={{fontSize:'20px',fontWeight:700,color:'#0f172a',marginBottom:'12px'}}>Exception Escalation</h3>
+     <p style={{color:'#64748b',fontSize:'15px',lineHeight:1.6}}>Refund requests, emergency maintenance, and unacknowledged cleaner delays are immediately escalated to your dashboard so a person makes the final call.</p>
+    </div>
+   </div>
+  </section>
+
+  {/* FOOTER */}
+  <footer style={{marginTop:'auto',background:'#0f172a',color:'#94a3b8',padding:'60px 48px',borderTop:'1px solid #1e293b'}}>
+   <div style={{maxWidth:'1200px',margin:'0 auto',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+    <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
+     <div style={{width:'32px',height:'32px',background:'#ef4444',color:'#fff',borderRadius:'8px',display:'flex',alignItems:'center',justifyContent:'center'}}><Sparkles size={18}/></div>
+     <b style={{color:'#fff',fontSize:'15px'}}>FrontDesk AI</b>
+    </div>
+    <p style={{fontSize:'13px'}}>© 2026 FrontDesk AI, Inc. All simulated rights reserved.</p>
+   </div>
+  </footer>
  </div>
 }

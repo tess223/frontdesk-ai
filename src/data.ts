@@ -1,28 +1,328 @@
-import type { CleaningTask, Conversation, Property } from './types'
+import type { Property, Conversation, CleaningTask } from './types'
 
 export const properties: Property[] = [
- {id:1,name:'Oceanview Modern Retreat',short:'Oceanview Retreat',location:'Malibu, California',image:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',rate:425,minRate:320,occupancy:91,status:'Occupied',cleaning:'Scheduled',nextCheckIn:'Nov 26, 3:00 PM',nextCheckOut:'Nov 24, 11:00 AM',guests:6,beds:3,baths:2,wifi:'OceanRetreat_Guest',wifiPassword:'MalibuSunset24!',parking:'Park in the two-car driveway. Street parking is not permitted overnight.',checkIn:'Self check-in after 3:00 PM.',lock:'Tap the Yale logo, then enter 4826 and press ✓.',rules:'No parties. Quiet hours 10 PM–8 AM. No smoking.',cleaningInstructions:'Use fragrance-free linens. Restock beach towels in entry cabinet.',amenities:['Ocean view','Hot tub','Chef’s kitchen','EV charger','Beach access','Fast Wi-Fi'],description:'A serene architectural home overlooking the Pacific, designed for effortless indoor-outdoor living.'},
- {id:2,name:'Palm Springs Desert House',short:'Desert House',location:'Palm Springs, California',image:'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85',rate:295,minRate:225,occupancy:86,status:'Available',cleaning:'Ready',nextCheckIn:'Nov 25, 4:00 PM',nextCheckOut:'Nov 28, 11:00 AM',guests:4,beds:2,baths:2,wifi:'DesertHouse',wifiPassword:'PalmSprings1958',parking:'Use the covered carport. Space for two vehicles.',checkIn:'Check-in is anytime after 4:00 PM.',lock:'Enter 1958 on the Schlage keypad, then turn the thumb latch.',rules:'No glass near the pool. Quiet hours after 9 PM.',cleaningInstructions:'Set pool towels in rolled pairs. Verify pool heat is off after checkout.',amenities:['Private pool','Fire pit','Mountain view','BBQ','Workspace','Fast Wi-Fi'],description:'Mid-century character, sun-soaked rooms, and a private saltwater pool beneath the San Jacinto Mountains.'},
- {id:3,name:'San Diego Coastal Loft',short:'Coastal Loft',location:'San Diego, California',image:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=85',rate:238,minRate:185,occupancy:78,status:'Occupied',cleaning:'Due today',nextCheckIn:'Nov 24, 3:00 PM',nextCheckOut:'Today, 11:00 AM',guests:3,beds:2,baths:1,wifi:'CoastalLoft5G',wifiPassword:'Boardwalk2026',parking:'Reserved space B14 in the garage. Use the white keycard for entry.',checkIn:'Check-in after 3:00 PM via the south lobby.',lock:'Use the August app link in your welcome message or keypad code 7719.',rules:'No pets. Please rinse sand at the outdoor shower.',cleaningInstructions:'Check balcony glass, restock coffee pods, leave garage keycard on hook.',amenities:['Walk to beach','Balcony','Garage','Air conditioning','Coffee bar','Smart lock'],description:'A light-filled coastal loft three blocks from the boardwalk, with a private balcony and curated local touches.'},
- {id:4,name:'Joshua Tree Stargazer Cabin',short:'Stargazer Cabin',location:'Joshua Tree, California',image:'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=85',rate:210,minRate:165,occupancy:82,status:'Available',cleaning:'Ready',nextCheckIn:'Nov 27, 3:00 PM',nextCheckOut:'Nov 30, 11:00 AM',guests:4,beds:2,baths:1,wifi:'StargazerCabin',wifiPassword:'MilkyWay88',parking:'Pull into the gravel bay beside the cabin. Do not drive beyond the marked posts.',checkIn:'Arrive after 3:00 PM. Solar path lights lead from parking.',lock:'Lift the keypad cover and enter 8804.',rules:'No open flames outdoors. Protect the desert landscape.',cleaningInstructions:'Shake outdoor cushions, refill filtered water, check telescope lens cap.',amenities:['Hot tub','Telescope','Outdoor shower','Fireplace','Hammock','Record player'],description:'A quiet desert hideaway made for stargazing, slow mornings, and restorative evenings under open skies.'},
- {id:5,name:'Sonoma Vineyard Cottage',short:'Vineyard Cottage',location:'Sonoma, California',image:'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=85',rate:345,minRate:270,occupancy:88,status:'Occupied',cleaning:'Scheduled',nextCheckIn:'Nov 29, 3:00 PM',nextCheckOut:'Nov 26, 11:00 AM',guests:4,beds:2,baths:2,wifi:'VineyardCottage',wifiPassword:'HarvestMoon25',parking:'Two marked spaces by the olive trees.',checkIn:'Check-in after 3:00 PM. The cottage is the second drive on the left.',lock:'Key is in lockbox 6042 beside the blue side door.',rules:'Vineyard rows are private after dusk. No events.',cleaningInstructions:'Replace tasting-room vouchers and stage welcome basket on kitchen island.',amenities:['Vineyard view','Soaking tub','Patio','Bikes','Fireplace','Breakfast basket'],description:'An intimate wine-country cottage framed by vines, olive trees, and long sunset views.'}
-]
-
-export const tasks: CleaningTask[] = [
- {id:1,propertyId:3,cleaner:'Maya Chen',checkout:'Nov 23, 11:00 AM',deadline:'Today, 2:30 PM',instructions:'Same-day turn. Focus on balcony glass.',status:'Overdue'},
- {id:2,propertyId:1,cleaner:'Elena Ruiz',checkout:'Nov 24, 11:00 AM',deadline:'Nov 24, 3:00 PM',instructions:'Restock beach towels and welcome wine.',status:'In Progress'},
- {id:3,propertyId:5,cleaner:'Marcus Lee',checkout:'Nov 26, 11:00 AM',deadline:'Nov 26, 4:00 PM',instructions:'Stage welcome basket.',status:'Pending'},
- {id:4,propertyId:2,cleaner:'Maya Chen',checkout:'Nov 22, 11:00 AM',deadline:'Nov 22, 3:00 PM',instructions:'Standard turnover and pool check.',status:'Completed'},
- {id:5,propertyId:4,cleaner:'Elena Ruiz',checkout:'Nov 21, 11:00 AM',deadline:'Nov 21, 4:00 PM',instructions:'Refill water and inspect hot tub.',status:'Completed'},
- {id:6,propertyId:3,cleaner:'Marcus Lee',checkout:'Nov 28, 11:00 AM',deadline:'Nov 28, 2:30 PM',instructions:'Quick turnover before 3 PM check-in.',status:'Pending'},
- {id:7,propertyId:1,cleaner:'Elena Ruiz',checkout:'Nov 18, 11:00 AM',deadline:'Nov 18, 3:00 PM',instructions:'Deep clean kitchen appliances.',status:'Completed'}
+ {
+  id: 1,
+  name: 'Oceanview Retreat',
+  short: 'Oceanview Retreat',
+  location: 'Malibu, CA',
+  rate: 340,
+  minRate: 280,
+  occupancy: 92,
+  status: 'Occupied',
+  cleaning: 'Due today',
+  nextCheckIn: 'Nov 20, 3:00 PM',
+  nextCheckOut: 'Nov 23, 11:00 AM',
+  guests: 4,
+  beds: 2,
+  baths: 2,
+  image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+  description: 'Breathtaking oceanfront retreat featuring floor-to-ceiling glass windows, wraparound deck, and private beach access.',
+  amenities: ['High-speed Wi-Fi', 'Ocean view', 'Private beach', 'Hot tub', 'Fire pit', 'Free parking', 'Kitchen', 'Washer/Dryer'],
+  wifi: 'Oceanview_Guest',
+  wifiPassword: 'malibuparadise2026',
+  parking: 'Two designated spaces in the private driveway on the left side.',
+  checkIn: 'Smart lock code will be sent via SMS at 2:00 PM on arrival day.',
+  lock: 'Keypad Lock #4892 (Press checkmark to unlock)',
+  rules: 'No smoking, no parties or events, quiet hours after 10 PM.',
+  cleaningInstructions: 'Full linen turnover, sanitize kitchen and hot tub controls, replenish guest toiletries.'
+ },
+ {
+  id: 2,
+  name: 'San Diego Coastal Loft',
+  short: 'Coastal Loft',
+  location: 'San Diego, CA',
+  rate: 220,
+  minRate: 180,
+  occupancy: 84,
+  status: 'Occupied',
+  cleaning: 'Due today',
+  nextCheckIn: 'Nov 20, 3:00 PM',
+  nextCheckOut: 'Nov 23, 11:00 AM',
+  guests: 2,
+  beds: 1,
+  baths: 1,
+  image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
+  description: 'Bright and airy loft in the heart of downtown with industrial finishes, balcony, and rooftop pool access.',
+  amenities: ['Fast Wi-Fi', 'Rooftop Pool', 'Balcony', 'Air conditioning', 'Dedicated workspace', 'Coffee maker'],
+  wifi: 'Loft_5G',
+  wifiPassword: 'sandiegoliving',
+  parking: 'Use underground parking spot #14. Remote fob is on the kitchen counter.',
+  checkIn: 'Lockbox located to the right of the main lobby entrance. Code: 7391.',
+  lock: 'Smart Lock #1402',
+  rules: 'Please return parking fob upon checkout. No pets allowed.',
+  cleaningInstructions: 'Check balcony glass, replace bathroom towels, run dishwasher.'
+ },
+ {
+  id: 3,
+  name: 'Desert House',
+  short: 'Desert House',
+  location: 'Palm Springs, CA',
+  rate: 410,
+  minRate: 320,
+  occupancy: 78,
+  status: 'Available',
+  cleaning: 'Ready',
+  nextCheckIn: 'Nov 22, 3:00 PM',
+  nextCheckOut: 'Nov 25, 11:00 AM',
+  guests: 6,
+  beds: 3,
+  baths: 2,
+  image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+  description: 'Mid-century modern architectural masterpiece with private saltwater pool, fire lounge, and mountain views.',
+  amenities: ['Private Pool', 'Mountain Views', 'Fire Pit', 'BBQ Grill', 'Fast Wi-Fi', 'EV Charger', 'Pet Friendly'],
+  wifi: 'DesertOasis',
+  wifiPassword: 'palmspringssun',
+  parking: 'Covered carport on the right side of the main entrance (space for 2 vehicles).',
+  checkIn: 'Self check-in via August smart lock on front door.',
+  lock: 'Smart Lock Code sent via app',
+  rules: 'Pool gate must remain latched at all times when children are present.',
+  cleaningInstructions: 'Pool patio sweep, outdoor furniture wipe down, full interior sanitization.'
+ },
+ {
+  id: 4,
+  name: 'Stargazer Cabin',
+  short: 'Stargazer Cabin',
+  location: 'Big Bear Lake, CA',
+  rate: 295,
+  minRate: 240,
+  occupancy: 88,
+  status: 'Occupied',
+  cleaning: 'Ready',
+  nextCheckIn: 'Nov 23, 3:00 PM',
+  nextCheckOut: 'Nov 26, 11:00 AM',
+  guests: 5,
+  beds: 3,
+  baths: 2,
+  image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80',
+  description: 'Cozy timber frame cabin nestled among pines with wood-burning fireplace, hot tub, and stargazing deck.',
+  amenities: ['Wood Fireplace', 'Hot Tub', 'Mountain Views', 'Fast Wi-Fi', 'Board Games', 'Kitchen'],
+  wifi: 'StargazerCabin',
+  wifiPassword: 'pineeorest',
+  parking: 'Circular driveway with space for up to 3 vehicles. Snow chains required in winter.',
+  checkIn: 'Keypad on front timber door.',
+  lock: 'Keypad #1984',
+  rules: 'No open fires outside designated fire pit. Extinguish fireplace before sleeping.',
+  cleaningInstructions: 'Clean wood stove ash, hot tub chemical balance check, deep vacuum timber floors.'
+ },
+ {
+  id: 5,
+  name: 'Vineyard Cottage',
+  short: 'Vineyard Cottage',
+  location: 'Napa Valley, CA',
+  rate: 480,
+  minRate: 390,
+  occupancy: 95,
+  status: 'Occupied',
+  cleaning: 'Due today',
+  nextCheckIn: 'Nov 24, 3:00 PM',
+  nextCheckOut: 'Nov 27, 11:00 AM',
+  guests: 2,
+  beds: 1,
+  baths: 1,
+  image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+  description: 'Romantic vineyard estate cottage surrounded by rolling grapevines, private patio, and wine-tasting pergola.',
+  amenities: ['Vineyard View', 'Wine Fridge', 'King Bed', 'Patio', 'Fast Wi-Fi', 'Nespresso Machine'],
+  wifi: 'NapaCottage',
+  wifiPassword: 'winetasting',
+  parking: 'Gravel parking area directly in front of the cottage entrance.',
+  checkIn: 'Smart lock pad on side entrance door.',
+  lock: 'Schlage Encode #5521',
+  rules: 'Quiet hours after 9 PM. Please do not pick grapes from commercial rows without permission.',
+  cleaningInstructions: 'Wine glass polish, hardwood surface treatment, luxury linen replacement.'
+ }
 ]
 
 export const conversations: Conversation[] = [
- {id:1,guest:'Sophia Turner',propertyId:1,unread:true,escalated:false,resolved:false,avatar:'ST',messages:[{id:1,from:'guest',text:'Hi! We just arrived and the house is beautiful. What is the Wi-Fi password?',time:'10:42 AM'}]},
- {id:2,guest:'Daniel Kim',propertyId:2,unread:true,escalated:false,resolved:false,avatar:'DK',messages:[{id:1,from:'guest',text:'Where should we park when we arrive this afternoon?',time:'9:18 AM'}]},
- {id:3,guest:'Ava Martinez',propertyId:3,unread:false,escalated:true,resolved:false,avatar:'AM',messages:[{id:1,from:'guest',text:'Could we get a refund? The construction next door woke us up very early.',time:'Yesterday'}]},
- {id:4,guest:'Noah Williams',propertyId:4,unread:false,escalated:false,resolved:false,avatar:'NW',messages:[{id:1,from:'guest',text:'How do I use the smart lock?',time:'Yesterday'}]},
- {id:5,guest:'Olivia Chen',propertyId:5,unread:false,escalated:false,resolved:true,avatar:'OC',messages:[{id:1,from:'guest',text:'Can we request a late checkout on Sunday?',time:'Mon'},{id:2,from:'host',text:'I can offer a noon checkout at no extra charge. I hope that helps!',time:'Mon'}]},
- {id:6,guest:'Ethan Brooks',propertyId:1,unread:false,escalated:false,resolved:true,avatar:'EB',messages:[{id:1,from:'guest',text:'What time is check-in?',time:'Sun'},{id:2,from:'host',text:'Self check-in begins at 3:00 PM. Your unique access code will arrive that morning.',time:'Sun'}]}
+ {
+  id: 1,
+  propertyId: 1,
+  guest: 'Sophia Turner',
+  avatar: 'ST',
+  unread: true,
+  aiHandled: true,
+  escalated: false,
+  resolved: false,
+  messages: [
+   { id: 1, from: 'guest', text: "What is the Wi-Fi network and password?", time: 'Just now' },
+   { id: 2, from: 'ai', text: "The Wi-Fi network at Oceanview Retreat is \"Oceanview_Guest\" and the password is \"malibuparadise2026\". Enjoy browsing!", time: 'Just now' }
+  ]
+ },
+ {
+  id: 2,
+  propertyId: 2,
+  guest: 'Daniel Kim',
+  avatar: 'DK',
+  unread: true,
+  aiHandled: true,
+  escalated: false,
+  resolved: false,
+  messages: [
+   { id: 1, from: 'guest', text: "Where should we park when we arrive this afternoon?", time: '9:18 AM' },
+   { id: 2, from: 'ai', text: "You can use the underground parking spot #14. Remote fob is on the kitchen counter.", time: 'Just now' }
+  ]
+ },
+ {
+  id: 3,
+  propertyId: 2,
+  guest: 'Ava Martínez',
+  avatar: 'AM',
+  unread: true,
+  escalated: true,
+  resolved: false,
+  messages: [
+   { id: 1, from: 'guest', text: "Could we get a refund? The construction next door is very loud today and ruining our trip.", time: 'Yesterday' }
+  ]
+ },
+ {
+  id: 4,
+  propertyId: 4,
+  guest: 'Noah Williams',
+  avatar: 'NW',
+  unread: false,
+  aiHandled: true,
+  escalated: false,
+  resolved: true,
+  messages: [
+   { id: 1, from: 'guest', text: "How do I use the smart lock?", time: 'Yesterday' },
+   { id: 2, from: 'ai', text: "Hi Noah! For the smart lock at Stargazer Cabin, simply enter the 4-digit code provided in your check-in instructions on the keypad and press the checkmark button.", time: 'Yesterday' }
+  ]
+ },
+ {
+  id: 5,
+  propertyId: 5,
+  guest: 'Olivia Chen',
+  avatar: 'OC',
+  unread: false,
+  aiHandled: true,
+  escalated: false,
+  resolved: true,
+  messages: [
+   { id: 1, from: 'guest', text: "Can we request a late checkout on Sunday?", time: 'Mon' },
+   { id: 2, from: 'ai', text: "I can offer a noon checkout at no extra charge. I hope that helps!", time: 'Mon' }
+  ]
+ },
+ {
+  id: 6,
+  propertyId: 1,
+  guest: 'Ethan Brooks',
+  avatar: 'EB',
+  unread: false,
+  aiHandled: true,
+  escalated: false,
+  resolved: true,
+  messages: [
+   { id: 1, from: 'guest', text: "What time is check-in?", time: 'Sun' },
+   { id: 2, from: 'ai', text: "Self check-in begins at 3:00 PM. Your unique access code will arrive that morning.", time: 'Sun' }
+  ]
+ }
+]
+
+export const tasks: CleaningTask[] = [
+ {
+  id: 1,
+  propertyId: 2,
+  cleaner: 'Maya Chen',
+  checkout: 'Daniel Kim · 11:00 AM Checkout',
+  deadline: 'Today, 2:30 PM',
+  instructions: 'Check balcony glass, replace bathroom towels, run dishwasher.',
+  status: 'Overdue',
+  escalated: true,
+  unread: true,
+  autoMessageSent: "Hi Maya, cleaning for San Diego Coastal Loft was due by Today, 2:30 PM and is now overdue. What's going on with the delay?",
+  smsThread: [
+   { id: 101, from: 'ai', text: "Hi Maya, turnover for San Diego Coastal Loft is due by Today, 2:30 PM. Door code: Smart Lock #1402. Please reply when you arrive at the property.", time: '11:00 AM' },
+   { id: 102, from: 'ai', text: "Hi Maya, cleaning for San Diego Coastal Loft was due by Today, 2:30 PM and is now overdue. What's going on with the delay?", time: 'Just now' }
+  ]
+ },
+ {
+  id: 2,
+  propertyId: 1,
+  cleaner: 'Elena Ruiz',
+  checkout: 'Sophia Turner Stay Prep',
+  deadline: 'Nov 23, 3:00 PM',
+  instructions: 'Full linen turnover, sanitize kitchen and hot tub controls, replenish guest toiletries.',
+  status: 'In Progress',
+  escalated: false,
+  unread: false,
+  autoMessageSent: "Hi Elena, turnover for Oceanview Retreat is due by Nov 23, 3:00 PM. Door code: Keypad Lock #4892. Please reply when you arrive at the property.",
+  smsThread: [
+   { id: 201, from: 'ai', text: "Hi Elena, turnover for Oceanview Retreat is due by Nov 23, 3:00 PM. Door code: Keypad Lock #4892. Please reply when you arrive at the property.", time: '11:00 AM' },
+   { id: 202, from: 'cleaner', text: "I'm at the property and starting now.", time: '11:15 AM' },
+   { id: 203, from: 'ai', text: "Thanks for the update! Marked as In Progress for Oceanview Retreat.", time: '11:16 AM' }
+  ]
+ },
+ {
+  id: 3,
+  propertyId: 4,
+  cleaner: 'Marcus Lee',
+  checkout: 'Upcoming Turnover',
+  deadline: 'Nov 26, 4:00 PM',
+  instructions: 'Clean wood stove ash, hot tub chemical balance check, deep vacuum timber floors.',
+  status: 'Pending',
+  escalated: false,
+  unread: false,
+  autoMessageSent: "Hi Marcus, turnover for Stargazer Cabin is due by Nov 26, 4:00 PM. Door code: Keypad #1984. Please reply when you arrive at the property.",
+  smsThread: [
+   { id: 301, from: 'ai', text: "Hi Marcus, turnover for Stargazer Cabin is due by Nov 26, 4:00 PM. Door code: Keypad #1984. Please reply when you arrive at the property.", time: 'Yesterday' }
+  ]
+ },
+ {
+  id: 4,
+  propertyId: 3,
+  cleaner: 'Maya Chen',
+  checkout: 'Previous Turnover',
+  deadline: 'Nov 22, 3:00 PM',
+  instructions: 'Pool patio sweep, outdoor furniture wipe down, full interior sanitization.',
+  status: 'Completed',
+  escalated: false,
+  unread: false,
+  smsThread: [
+   { id: 401, from: 'ai', text: "Hi Maya, turnover for Desert House is due by Nov 22, 3:00 PM.", time: 'Nov 22' },
+   { id: 402, from: 'cleaner', text: "All done and polished up!", time: 'Nov 22, 2:10 PM' }
+  ]
+ },
+ {
+  id: 5,
+  propertyId: 4,
+  cleaner: 'Elena Ruiz',
+  checkout: 'Previous Turnover',
+  deadline: 'Nov 21, 4:00 PM',
+  instructions: 'Deep vacuum timber floors, fresh linens.',
+  status: 'Completed',
+  escalated: false,
+  unread: false,
+  smsThread: [
+   { id: 501, from: 'ai', text: "Hi Elena, turnover for Stargazer Cabin is due by Nov 21, 4:00 PM.", time: 'Nov 21' },
+   { id: 502, from: 'cleaner', text: "Completed all checklist items.", time: 'Nov 21, 3:30 PM' }
+  ]
+ },
+ {
+  id: 6,
+  propertyId: 1,
+  cleaner: 'Marcus Lee',
+  checkout: 'Upcoming Turnover',
+  deadline: 'Nov 28, 2:30 PM',
+  instructions: 'Full turnover and sanitization.',
+  status: 'Pending',
+  escalated: false,
+  unread: false,
+  smsThread: [
+   { id: 601, from: 'ai', text: "Hi Marcus, turnover for Oceanview Retreat is due by Nov 28, 2:30 PM.", time: 'Nov 21' }
+  ]
+ },
+ {
+  id: 7,
+  propertyId: 2,
+  cleaner: 'Elena Ruiz',
+  checkout: 'Previous Turnover',
+  deadline: 'Nov 18, 3:00 PM',
+  instructions: 'Standard loft turnover.',
+  status: 'Completed',
+  escalated: false,
+  unread: false,
+  smsThread: [
+   { id: 701, from: 'ai', text: "Hi Elena, turnover for San Diego Coastal Loft is due by Nov 18, 3:00 PM.", time: 'Nov 18' }
+  ]
+ }
 ]
