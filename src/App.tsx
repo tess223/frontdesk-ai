@@ -574,15 +574,15 @@ function Billing({state,notify}:{state:AppState;notify:(s:string)=>void}){
  const [autoPay,setAutoPay]=useState(true);
  const [modal,setModal]=useState(false);
  const propCount=state.properties.length;
- const monthlyTotal = 29 + Math.max(0, propCount - 1) * 10;
+ const monthlyTotal = 25 + Math.max(0, propCount - 1) * 10;
 
  return <><PageHead eyebrow="SUBSCRIPTION & PAYMENTS" title="Billing & Plan" desc="Manage your monthly subscription, payment methods, and property-based pricing." actions={<Badge tone="blue">Active Plan</Badge>}/>
  <div className="settings-grid">
   <section className="panel">
    <h2>Professional Portfolio Plan</h2>
-   <p className="muted">Scales automatically with your active property count ($29 base for 1st property + $10/mo per additional property).</p>
+   <p className="muted">Scales automatically with your active property count ($25 base for 1st property + $10/mo per additional property).</p>
    <div style={{background:'#f8f9fc',padding:'16px',borderRadius:'10px',margin:'15px 0'}}>
-    <p style={{display:'flex',justifyContent:'space-between',marginBottom:'8px'}}><span>Base Plan (1st Property):</span><b>$29.00</b></p>
+    <p style={{display:'flex',justifyContent:'space-between',marginBottom:'8px'}}><span>Base Plan (1st Property):</span><b>$25.00</b></p>
     <p style={{display:'flex',justifyContent:'space-between',marginBottom:'8px'}}><span>Additional Properties ({propCount - 1} × $10):</span><b>${Math.max(0, propCount - 1) * 10}.00</b></p>
     <hr style={{margin:'10px 0',border:'none',borderTop:'1px solid #ddd'}}/>
     <p style={{display:'flex',justifyContent:'space-between',fontSize:'15px'}}><b>Total Monthly Due:</b><b style={{color:'#1a56db'}}>${monthlyTotal}.00 / mo</b></p>
