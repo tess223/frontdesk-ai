@@ -236,12 +236,25 @@ function Messages({state,setState,notify}:{state:AppState;setState:React.Dispatc
      notify('Push notification: AI drafted reply waiting for host approval');
     }
    }else{
-    updateConv(c.id,{
-     messages:updatedMessages,
-     unread:true,
-     escalated:true,
-     suggestedDraft:undefined
-    });
+    if(isAutoMode){
+     const aiMsg={id:Date.now()+1,from:'ai' as const,text:replyText,time:'Just now'};
+     updateConv(c.id,{
+      messages:[...updatedMessages,aiMsg],
+      unread:true,
+      aiHandled:true,
+      escalated:true,
+      suggestedDraft:undefined
+     });
+    }else{
+     updateConv(c.id,{
+      messages:updatedMessages,
+      unread:true,
+      aiHandled:false,
+      escalated:true,
+      suggestedDraft:replyText
+     });
+     notify('Push notification: AI drafted escalation reply for approval');
+    }
     notify(`Escalated to host: ${aiResult.escalationReason||'Needs human review'}`);
    }
   }catch(err){
