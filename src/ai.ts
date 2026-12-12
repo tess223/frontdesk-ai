@@ -3,7 +3,7 @@ import type { Conversation, Property, CleaningTask, CleanerMsg } from './types';
 
 interface PropertyAIResponse {
  canAnswerFromGuide: boolean;
- replyText?: string;
+ replyText: string;
  escalationReason?: string;
  isEarlyCheckout?: boolean;
 }
@@ -42,12 +42,12 @@ GUIDELINES FOR YOUR RESPONSE:
 2. AUTONOMY: If they ask about Wi-Fi, parking, smart locks, check-in, check-out timing, or send pleasantries ("thanks", "perf", "hello"), answer them directly using the knowledge base.
 3. EARLY CHECKOUT / DEPARTURE: If the guest states they are checking out early or leaving right now, acknowledge it and set "isEarlyCheckout" to true so the cleaning team is notified.
 4. SIGN-OFF: Always end your "replyText" on a new line with the host's sign-off: "${signOff}"
-5. ESCALATION: If the guest asks for financial refunds, reports property damage, noise complaints, appliance failures, or anything outside your knowledge base, you MUST set "canAnswerFromGuide" to false and provide an escalation reason.
+5. ESCALATION: If the guest asks for financial refunds, reports property damage, noise complaints, appliance failures, or anything outside your knowledge base, you MUST set "canAnswerFromGuide" to false, provide an "escalationReason", AND still write a polite "replyText" to the guest letting them know this is outside what you can handle automatically, you've notified the host, and they will follow up shortly (ending with "${signOff}").
 6. OUTPUT FORMAT: Respond strictly in JSON format with these exact keys:
-   - "canAnswerFromGuide": boolean
-   - "replyText": string (your professional response to the guest, ending with the sign-off)
-   - "isEarlyCheckout": boolean (true only if they are leaving right now)
-   - "escalationReason": string (optional, required if canAnswerFromGuide is false)
+  - "canAnswerFromGuide": boolean
+  - "replyText": string (your professional response or escalation holding message to the guest, ending with the sign-off)
+  - "isEarlyCheckout": boolean (true only if they are leaving right now)
+  - "escalationReason": string (optional, required if canAnswerFromGuide is false)
 `;
 
  try {
@@ -69,9 +69,14 @@ GUIDELINES FOR YOUR RESPONSE:
   if (!resultText) throw new Error('Empty response from model');
 
   const parsed = JSON.parse(resultText);
+  const canAnswer = parsed.canAnswerFromGuide ?? true;
+  const fallbackReply = canAnswer
+   ? `I've noted your request regarding ${property.name} and will assist you shortly.\n\n${signOff}`
+   : `That falls outside what I can handle automatically, so I've notified the host and they will follow up with you shortly.\n\n${signOff}`;
+
   return {
-   canAnswerFromGuide: parsed.canAnswerFromGuide ?? true,
-   replyText: parsed.replyText || `I've noted your request regarding ${property.name} and will assist you shortly.\n\n${signOff}`,
+   canAnswerFromGuide: canAnswer,
+   replyText: parsed.replyText || fallbackReply,
    isEarlyCheckout: parsed.isEarlyCheckout ?? false,
    escalationReason: parsed.escalationReason
   };
@@ -81,7 +86,8 @@ GUIDELINES FOR YOUR RESPONSE:
   
   return {
    canAnswerFromGuide: false,
-   escalationReason: 'API connection error or request requires host decision.'
+   escalationReason: 'API connection error or request requires host decision.',
+   replyText: `That falls outside what I can handle automatically, so I've notified the host and they will follow up with you shortly.\n\n${signOff}`
   };
  }
 }
